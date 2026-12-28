@@ -35,7 +35,7 @@ class ModulePatch {
             // module type is known. Passing 'unknown' here would let the
             // transformer fall back to a generic mode and emit shapes that don't
             // match a CJS target.
-            const transformedCode = transformer.transform(content, 'cjs')
+            const transformedCode = transformer.transform(content, 'cjs', undefined, { sourceMap: false })
             args[0] = transformedCode?.code
             emitDiagnostics({ url: pathToFileURL(filename).href, moduleName: transformer.moduleName })
             if (process.env.TRACING_DUMP) {
