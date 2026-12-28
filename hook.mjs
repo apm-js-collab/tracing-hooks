@@ -151,7 +151,7 @@ export function loadResult(url, result) {
       const source = typeof code === 'string' ? code : Buffer.from(code).toString('utf8')
       const moduleType = result.format === 'module' ? 'esm' :
         result.format === 'commonjs' ? 'cjs' : unlabeledModuleType(url, source)
-      const transformedCode = transformer.transform(source, moduleType)
+      const transformedCode = transformer.transform(source, moduleType, undefined, { sourceMap: false })
       result.source = transformedCode?.code
       result.shortCircuit = true
       emit({ url, moduleName: transformer.moduleName })
